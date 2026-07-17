@@ -106,22 +106,3 @@ that scored worse is still logged with its reason.
 | Harry's Victoria | image check failed | Street View shot was blocked by a van; Places photo was an interior shot instead of the entrance. |
 | McDonald's, Wetherspoons | not attempted | Ranked highly enough to be tried, but the run stopped after 3 venues were completed. Should have been filtered out as chains and weren't — spotted from this log and fixed afterwards. |
 
----
-
-## What I'd do next
-
-Make the rejection check stricter and more measurable; use a different AI
-provider for generating vs. checking images, rather than the same one doing
-both; try other AI image models and compare quality; add the website-photo
-fallback; use a smarter (non-manual) way of detecting chains; sort out
-proper image licensing before doing this at any real scale.
-
-## What I deliberately didn't build
-
-No retry logic, caching, queues, database, or login system — not worth the
-effort for a 3-venue test. No logic to choose between multiple products,
-since only one photo was usable. The biggest thing cut entirely: an earlier,
-non-AI version that manually measured and pasted the product into the photo.
-It was dropped because, even though it was technically accurate, it always
-looked obviously fake — which only became clear once it was built and
-actually looked at.
