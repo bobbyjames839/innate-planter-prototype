@@ -7,96 +7,87 @@ planters" — end to end on 3 venues, offline, committed to `output/`.
 
 ## 1. Getting the frontage image
 
-**Framing from a location.** Fetching Street View at the venue's own lat/lng
-with a default heading points the camera down the road — venue coordinates
-and camera coordinates aren't the same place. Fix, two calls:
+**Framing the shot.** Just pointing Street View at a venue's location aims
+the camera down the middle of the road, not at the shop — the camera and the
+venue aren't standing in the same spot. Fix: first ask Street View where its
+camera actually is, then work out which direction to turn it so it's looking
+straight at the venue, and fetch the image with that direction as the
+heading.
 
-1. Street View **metadata** endpoint → the pano's actual road position + `pano_id`.
-2. **Bearing(pano → venue)** as the heading:
-   `theta = atan2(sin(dlon)*cos(phi2), cos(phi1)*sin(phi2) - sin(phi1)*cos(phi2)*cos(dlon))`
+**When the shot is wrong or unusable.** Sometimes the nearest camera position
+just doesn't have a clear view of the entrance — it's facing the wrong
+building, or something's blocking it. So every shot gets checked by a vision
+model: is the entrance clearly visible, is the ground beside it visible, is
+it not badly blocked? If it fails, fall back to the venue's own photo from
+Google Places. If that also fails, skip the venue and log why. (A fallback to
+scraping the venue's own website photo would be a reasonable third option —
+not built, since it's extra effort for little gain across just 3 venues.)
 
-Then the Static API at that heading, `fov=60`, slight up-pitch.
-
-**Wrong-way handling.** Geocodes are wrong often enough to matter (rooftop
-centroids, the unit next door), so every frame goes through a VLM
-accept/reject: clear entrance, pavement visible, not badly occluded. Reject →
-fall back to the venue's Google **Places business photo** (same check — it's
-user-submitted and can be anything, so this is what catches an unusable one).
-Both fail → skip, logged with a reason. A website `og:image` fallback would
-be a reasonable third rung; not built, marginal gain at 3-venue scale.
-
-**Imagery rights.** Street View imagery is Google's; the Maps Platform ToS
-restricts modification/redistribution outside a Google Maps context — a
-composited image emailed to a prospect is exactly that, commercially. It also
-requires attribution to stay on the image, and a real finding here: the
-compositor silently erased Google's watermark on one run, unasked. That's
-worse than it sounds — it doesn't just risk breaching the ToS, it hides the
-breach, since the output stops looking like Street View. Separately, we're
-depicting someone's property commercially, attached to their name, without
-their involvement — GDPR-adjacent once it's in a sales email, even where not
-unlawful outright. Fine for a 3-venue pilot; at volume, needs commissioned or
-licensed capture, or asking the venue directly.
+**Imagery rights.** Street View images belong to Google, and their terms
+don't really allow editing and reusing them commercially the way we are here
+— that's fine for a 3-venue test, not for doing this at scale. Google also
+requires their watermark to stay on the image, and we found a real case where
+the AI editing step quietly removed it without being asked to — which is
+worse than it sounds, because it hides that the image ever came from Google
+in the first place. Separately, we're also using a photo of someone's real
+shop, commercially, without asking them — reasonable for a small test, but at
+scale the proper approach is to license imagery or ask the venue directly.
 
 ---
 
 ## 2. Compositing the planters
 
-**Scale from a reference object.** No pixel-measurement chain. The model gets
-the frontage and the product cutout together, the product's real dimensions
-in prose ("~2.3m tall, against a door of ~2m"), and judges the ratio itself
-against the door in frame — the same reference a person would use. An earlier
-version built the pixel chain (measure door → px/metre → scale) instead, and
-it was worse: every hand-measured assumption compounded, when the model could
-already see the door and compare directly.
+**Getting the size right.** Rather than measuring pixels and doing maths, the
+AI model is simply told the product's real-world size in plain terms ("about
+2.3m tall, next to a door that's about 2m tall") and shown the product photo
+next to the doorway photo — it works out the right scale itself, the same way
+a person would by eye. An earlier version tried to calculate this manually
+and it was worse: every hand-measured guess added more room for error, when
+the model could just look and compare directly.
 
-**Staying faithful to the reference, not reinterpreted.** The core decision:
-**reference-condition on the client's real product cutout, not a text
-description.** `gpt-image-1` (`images.edit`, `input_fidelity="high"`) gets the
-actual product photo as a second input image and is told to place *that* —
-fidelity comes from the reference pixels, not the prompt. "Add a planter"
-invents one; "place this one" doesn't. Only one of the brief's three
-reference photos (the Corten steel steps) was clean enough to use as a cutout
-source — the trough has a person in front of it, the cylinder is cropped at
-its base — so one product, prepped once by hand, reused across venues. That's
-asset prep, not a gap in automation: the brief asks for automated venue/
-framing selection, not automated product selection from a range.
+**Keeping the product accurate, not reinvented.** The main decision behind
+this whole build: the AI is shown the client's **actual product photo** and
+told to place that exact item into the scene — not just told "add a
+planter" in words. Showing it a real photo keeps the result faithful to the
+real product; describing it in words leaves room for the AI to invent
+something different. Of the three reference photos provided, only one (the
+Corten steel steps) was a clean enough photo to use this way — one has a
+person stood in front of it, another is cropped so its base is missing. So
+one product was prepared once, by hand, and reused across all three venues.
 
-**Rejection criteria.** A three-question VLM gate runs on every generation,
-given the product reference, the original frontage, *and* the mockup:
+**What makes a result bad enough to reject.** Every generated image is
+checked by a vision model against three simple questions, comparing the
+product photo, the original doorway photo, and the finished result:
 
-- `product_faithful` — same product (form, material, colour, shape), not
-  redesigned or substituted.
-- `scene_unchanged` — everything but the planter and its shadow untouched.
-  Checks signage/lettering specifically — image models rewrite text unasked.
-- `placement_plausible` — grounded, correctly scaled, beside the entrance,
-  not blocking it.
+- Is it recognisably the same product — not a different design or a generic
+  substitute?
+- Is everything else in the photo left the same, including shop signage and
+  lettering (a common way these AI edits go wrong)?
+- Does the planter look like it's really standing there — right size, right
+  spot, not blocking the door?
 
-Verdict is **ANDed in code, not decided by the model.** Fail any → drop, no
-retry — re-rolling a stochastic model until it passes its own check is
-shopping for a verdict, not correcting anything. This is the bar for "should
-never reach a venue owner": wrong product, a visibly altered building, or
-implausible placement.
-
-Known weakness: catches gross edits, not subtle drift (the watermark case
-above passed as `scene_unchanged: true`). Worth adding a mechanical check
-(embedding similarity / pixel-diff) and calibrating against human labels
-before trusting it unsupervised — reasonable at 3 venues, not at 5,000/week.
+If any answer is no, the image is rejected and dropped — it isn't retried,
+since generating it again and again until one happens to pass isn't really a
+fix, it's just gambling on a better roll. A weak point worth being honest
+about: this check is good at catching obvious problems, but can miss small
+changes elsewhere in the photo.
 
 ---
 
 ## 3. Choosing the venues
 
-Automated: Google Places `searchNearby`, bounded to a small area (cost),
-filtered by a hardcoded chain blocklist (crude — catches named brands, not
-ones nobody thought of), then every candidate's Street View thumbnail is
-scored 0–1 for "bare frontage" by a VLM, reason logged either way.
+Fully automated, not hand-picked: a list of nearby venues is pulled from
+Google Places, well-known chains are filtered out using a simple list of
+brand names, and every remaining venue's shopfront photo is scored by a
+vision model for how bare/suitable it looks for a planter, with a reason
+given either way.
 
-**Accept/reject bar: rank, don't threshold.** No minimum score. An earlier
-absolute cutoff (0.5 + hard drop on "already planted") returned **zero**
-sendable venues on real high streets — too strict a bar on a subjective
-judgement. Ranking keeps the model's judgement doing real work without
-letting it zero the output: the score decides order, not survival. Top N
-attempted; the rest logged as ranked-out.
+**How the cutoff works.** Rather than setting a strict pass/fail score, the
+venues are simply ranked best to worst and the top few are used. An earlier
+version used a strict cutoff and it rejected literally every venue tried,
+because "bare frontage" is a fairly subjective, rare thing to find — ranking
+instead means the best available options always get used, while everything
+that scored worse is still logged with its reason.
 
 **Venues selected:**
 
@@ -110,26 +101,27 @@ attempted; the rest logged as ranked-out.
 
 | Venue | Stage | Reason |
 |---|---|---|
-| Peggy Porschen Belgravia | ranked out — fit 0.00 | Densely planted with existing planters. |
-| KFC Victoria Station | ranked out — fit 0.00 | Station interior, not a shopfront. |
-| Harry's Victoria | framing (both sources) | Van-occluded Street View; Places photo was an interior. |
-| McDonald's, Wetherspoons | not attempted | Ranked into the top 12, never reached (cap hit at 3). Should've been chain-blocklisted, weren't — found via this log, fixed after. A hand-written blocklist only catches brands its author remembered. |
+| Peggy Porschen Belgravia | ranked out | Already densely planted. |
+| KFC Victoria Station | ranked out | A station interior, not a real shopfront. |
+| Harry's Victoria | image check failed | Street View shot was blocked by a van; Places photo was an interior shot instead of the entrance. |
+| McDonald's, Wetherspoons | not attempted | Ranked highly enough to be tried, but the run stopped after 3 venues were completed. Should have been filtered out as chains and weren't — spotted from this log and fixed afterwards. |
 
 ---
 
 ## What I'd do next
 
-Harden the reject gate (mechanical checks + human-label calibration); split
-compositor and grader across model vendors (both OpenAI currently); benchmark
-compositors on fidelity/drift rather than picking on key-management
-convenience; `og:image` capture fallback; brand-frequency clustering instead
-of a hand-written blocklist; settle imagery licensing before any real volume.
+Make the rejection check stricter and more measurable; use a different AI
+provider for generating vs. checking images, rather than the same one doing
+both; try other AI image models and compare quality; add the website-photo
+fallback; use a smarter (non-manual) way of detecting chains; sort out
+proper image licensing before doing this at any real scale.
 
 ## What I deliberately didn't build
 
-No retries, caching, queues, database, config system, auth — cost without
-benefit at 3 venues. No product-selection logic (moot with one usable asset).
-Biggest cut: a full non-generative compositor (measure door → scale → paste →
-drawn shadow), dropped once reference-conditioned generation proved more
-faithful in the way that matters and far more convincing — visible only after
-building it and looking at the output.
+No retry logic, caching, queues, database, or login system — not worth the
+effort for a 3-venue test. No logic to choose between multiple products,
+since only one photo was usable. The biggest thing cut entirely: an earlier,
+non-AI version that manually measured and pasted the product into the photo.
+It was dropped because, even though it was technically accurate, it always
+looked obviously fake — which only became clear once it was built and
+actually looked at.
