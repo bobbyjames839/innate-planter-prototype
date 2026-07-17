@@ -3,6 +3,8 @@
 Turns a London venue into "your doorway, but with our client's planters". Runs on
 a handful of venues in one bounded area, offline, and commits the results.
 
+**Live viewer:** https://innate-planter-prototype.netlify.app
+
 **The reasoning is in [`design.md`](design.md).** This file is just setup.
 
 ```
@@ -156,8 +158,10 @@ says why for each one.
 python -m http.server 8000     # from the repo root, then open localhost:8000/web/
 ```
 
-Deploy: point Vercel at the repo root. `vercel.json` rewrites `/` to the viewer,
-which reads `/output/index.json`. No build step, no framework, no runtime.
+Deployed at https://innate-planter-prototype.netlify.app (Netlify; `netlify.toml`
+redirects `/` to the viewer). `vercel.json` is also present and would work
+identically on Vercel. Either way: `/output/index.json` is read directly, no build
+step, no framework, no runtime.
 
 ## Assumptions
 
