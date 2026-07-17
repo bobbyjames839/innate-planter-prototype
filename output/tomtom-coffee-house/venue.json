@@ -1,0 +1,38 @@
+{
+  "name": "Tomtom Coffee House",
+  "address": "114 Ebury St, Elizabeth St, London SW1W 9QD, UK",
+  "postcode": "SW1W 9QD",
+  "place_id": "ChIJfx9BfiIFdkgR3sK35gqBm4g",
+  "location": {
+    "lat": 51.49347170000001,
+    "lng": -0.1502927
+  },
+  "discovery": {
+    "fit": 0.5,
+    "reason": "There's some space near the entrance, but it already has seating and a small planter."
+  },
+  "capture": {
+    "source": "street_view",
+    "heading": 286.72,
+    "pano_id": "nYbKWdfrQB6xlcJzlaM5HA",
+    "pano_distance_m": 12.0,
+    "reason": "The shop entrance is the main subject, clearly visible, and unobstructed."
+  },
+  "mockup": {
+    "product": {
+      "key": "corten-steps",
+      "name": "Corten steel steps",
+      "height_m": 2.3
+    },
+    "method": "reference-conditioned generative composite",
+    "model": "gpt-image-1",
+    "gate": {
+      "product_faithful": true,
+      "scene_unchanged": true,
+      "placement_plausible": true,
+      "issues": [],
+      "reason": "The planter matches the original product, the scene is unchanged, and the placement is plausible without blocking the entrance."
+    }
+  },
+  "slug": "tomtom-coffee-house"
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planter mockups — prototype</title>
+<style>
+  :root { --bg:#faf9f7; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); padding:2.5rem 1.5rem 5rem;
+         font:16px/1.55 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size:1.5rem; margin:0 0 .35rem; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size:.9rem; margin:0 0 2.5rem; }
+  .venue { border-top:1px solid var(--line); padding-top:1.75rem; margin-top:2.5rem; }
+  .venue h2 { font-size:1.1rem; margin:0 0 .15rem; }
+  .addr { color:var(--muted); font-size:.85rem; margin:0 0 1rem; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  @media (max-width:640px) { .pair { grid-template-columns:1fr; } }
+  figure { margin:0; }
+  figure img { width:100%; border-radius:6px; display:block; background:var(--line); }
+  figcaption { font-size:.72rem; text-transform:uppercase; letter-spacing:.07em;
+               color:var(--muted); margin-top:.4rem; }
+  .meta { margin-top:1rem; font-size:.82rem; color:var(--muted); }
+  .meta div { padding:.15rem 0; }
+  .meta b { color:var(--fg); font-weight:600; }
+  details { margin-top:3.5rem; border-top:1px solid var(--line); padding-top:1.5rem; }
+  summary { cursor:pointer; font-size:.9rem; }
+  table { border-collapse:collapse; width:100%; margin-top:1rem; font-size:.82rem; }
+  td { padding:.45rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { white-space:nowrap; font-weight:600; }
+  .drop td:nth-child(2) { color:#9a3412; }
+  .keep td:nth-child(2) { color:#3f6212; }
+  .err { color:#9a3412; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Planter mockups</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <div id="venues"></div>
+  <details id="log-wrap" hidden>
+    <summary>Decision log — every venue considered, and why it was kept or dropped</summary>
+    <table id="log"></table>
+  </details>
+</main>
+<script>
+// This page displays pre-generated results and nothing else. The pipeline runs
+// offline and commits to output/; no API is called on page load, by design.
+const el = (t, c, s) => { const n = document.createElement(t); if (c) n.className = c;
+                          if (s !== undefined) n.textContent = s; return n; };
+
+fetch("/output/index.json").then(r => {
+  if (!r.ok) throw new Error("output/index.json not found — run the pipeline first");
+  return r.json();
+}).then(data => {
+  const when = new Date(data.generated_at).toLocaleString("en-GB",
+    { dateStyle: "medium", timeStyle: "short" });
+  document.getElementById("sub").textContent =
+    `${data.venues.length} venues in ${data.area} · generated ${when}`;
+
+  const host = document.getElementById("venues");
+  for (const v of data.venues) {
+    const section = el("section", "venue");
+    section.append(el("h2", null, v.name), el("p", "addr", v.address));
+
+    const pair = el("div", "pair");
+    for (const [label, file] of [["Before", "before.jpg"], ["After", "after.jpg"]]) {
+      const fig = el("figure");
+      const img = el("img");
+      img.src = `/output/${v.slug}/${file}`;
+      img.alt = `${v.name} — ${label.toLowerCase()}`;
+      img.loading = "lazy";
+      fig.append(img, el("figcaption", null, label));
+      pair.append(fig);
+    }
+    section.append(pair);
+
+    const meta = el("div", "meta");
+    const m = v.mockup;
+    const heading = v.capture.heading === null
+      ? "Places photo fallback (no usable Street View)"
+      : `${v.capture.heading}° — computed from a pano ${v.capture.pano_distance_m}m away`;
+    for (const [k, val] of [
+      ["Product", `${m.product.name} (${m.product.height_m}m)`],
+      ["Method", `${m.method} — ${m.model}`],
+      ["Frontage fit", `${v.discovery.fit} — ${v.discovery.reason} (ranked in)`],
+      ["Camera heading", heading],
+      ["Reject gate", `passed — ${m.gate.reason}`],
+    ]) {
+      const row = el("div");
+      row.append(el("b", null, k + ": "), document.createTextNode(val));
+      meta.append(row);
+    }
+    section.append(meta);
+    host.append(section);
+  }
+
+  const log = document.getElementById("log");
+  for (const d of data.decisions) {
+    const row = el("tr", d.verdict === "keep" ? "keep" : "drop");
+    row.append(el("td", null, d.venue), el("td", null, d.stage), el("td", null, d.reason));
+    log.append(row);
+  }
+  document.getElementById("log-wrap").hidden = false;
+}).catch(e => {
+  document.getElementById("sub").className = "sub err";
+  document.getElementById("sub").textContent = e.message;
+});
+</script>
+</body>
+</html>

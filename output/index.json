@@ -1,0 +1,344 @@
+{
+  "generated_at": "2026-07-17T08:20:32.350180+00:00",
+  "area": "Belgravia (Elizabeth Street), London",
+  "venues": [
+    {
+      "name": "Tomtom Coffee House",
+      "address": "114 Ebury St, Elizabeth St, London SW1W 9QD, UK",
+      "postcode": "SW1W 9QD",
+      "place_id": "ChIJfx9BfiIFdkgR3sK35gqBm4g",
+      "location": {
+        "lat": 51.49347170000001,
+        "lng": -0.1502927
+      },
+      "discovery": {
+        "fit": 0.5,
+        "reason": "There's some space near the entrance, but it already has seating and a small planter."
+      },
+      "capture": {
+        "source": "street_view",
+        "heading": 286.72,
+        "pano_id": "nYbKWdfrQB6xlcJzlaM5HA",
+        "pano_distance_m": 12.0,
+        "reason": "The shop entrance is the main subject, clearly visible, and unobstructed."
+      },
+      "mockup": {
+        "product": {
+          "key": "corten-steps",
+          "name": "Corten steel steps",
+          "height_m": 2.3
+        },
+        "method": "reference-conditioned generative composite",
+        "model": "gpt-image-1",
+        "gate": {
+          "product_faithful": true,
+          "scene_unchanged": true,
+          "placement_plausible": true,
+          "issues": [],
+          "reason": "The planter matches the original product, the scene is unchanged, and the placement is plausible without blocking the entrance."
+        }
+      },
+      "slug": "tomtom-coffee-house"
+    },
+    {
+      "name": "Wild by Tart",
+      "address": "3-4 Eccleston Yards, London SW1W 9AZ, UK",
+      "postcode": "SW1W 9AZ",
+      "place_id": "ChIJ73kqpe0FdkgRyqPmj79y7qQ",
+      "location": {
+        "lat": 51.4933828,
+        "lng": -0.1482541
+      },
+      "discovery": {
+        "fit": 0.5,
+        "reason": "There is some space beside the door but it appears cluttered."
+      },
+      "capture": {
+        "source": "street_view",
+        "heading": 313.35,
+        "pano_id": "Rm8stpZKcG4UU0EaZbeJzA",
+        "pano_distance_m": 11.7,
+        "reason": "The entrance of the shop is the main subject and is clearly visible."
+      },
+      "mockup": {
+        "product": {
+          "key": "corten-steps",
+          "name": "Corten steel steps",
+          "height_m": 2.3
+        },
+        "method": "reference-conditioned generative composite",
+        "model": "gpt-image-1",
+        "gate": {
+          "product_faithful": true,
+          "scene_unchanged": true,
+          "placement_plausible": true,
+          "issues": [],
+          "reason": "The planter matches the original product, the scene remains unchanged apart from the planter, and its placement is plausible and appropriately scaled against the door."
+        }
+      },
+      "slug": "wild-by-tart"
+    },
+    {
+      "name": "The Thomas Cubitt Pub Belgravia",
+      "address": "44 Elizabeth St, London SW1W 9PA, UK",
+      "postcode": "SW1W 9PA",
+      "place_id": "ChIJJwfRdRgFdkgR9rDF_oW81DU",
+      "location": {
+        "lat": 51.4937659,
+        "lng": -0.1507481
+      },
+      "discovery": {
+        "fit": 0.5,
+        "reason": "The frontage has existing seating and a narrow pavement, limiting space for planters."
+      },
+      "capture": {
+        "source": "street_view",
+        "heading": 57.51,
+        "pano_id": "C-AjVgT5t83tCuOJnhqT4w",
+        "pano_distance_m": 14.1,
+        "reason": "The entrance is the main subject with a clear view of the doorway and pavement."
+      },
+      "mockup": {
+        "product": {
+          "key": "corten-steps",
+          "name": "Corten steel steps",
+          "height_m": 2.3
+        },
+        "method": "reference-conditioned generative composite",
+        "model": "gpt-image-1",
+        "gate": {
+          "product_faithful": true,
+          "scene_unchanged": true,
+          "placement_plausible": true,
+          "issues": [],
+          "reason": "The mockup accurately depicts the client's planter without altering the scene, and the placement is realistic and appropriate."
+        }
+      },
+      "slug": "the-thomas-cubitt-pub-belgravia"
+    }
+  ],
+  "decisions": [
+    {
+      "venue": "Morena Belgravia",
+      "verdict": "reject",
+      "stage": "no street view",
+      "reason": "no Street View pano near this location"
+    },
+    {
+      "venue": "Tomtom Coffee House",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50 (already planted)",
+      "reason": "There's some space near the entrance, but it already has seating and a small planter."
+    },
+    {
+      "venue": "Eccleston Yards",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50",
+      "reason": "Moderate space beside the doorway, but the pavement is somewhat narrow and there may be foot traffic."
+    },
+    {
+      "venue": "Harry's Victoria",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50 (already planted)",
+      "reason": "Some space is available next to the door, but it already has planters on one side."
+    },
+    {
+      "venue": "Wild by Tart",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50 (already planted)",
+      "reason": "There is some space beside the door but it appears cluttered."
+    },
+    {
+      "venue": "The Thomas Cubitt Pub Belgravia",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50",
+      "reason": "The frontage has existing seating and a narrow pavement, limiting space for planters."
+    },
+    {
+      "venue": "Wetherspoons (Victoria Station)",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50",
+      "reason": "There is some space beside the doorway but it is not entirely clear, and there are displays close to the window."
+    },
+    {
+      "venue": "McDonald's",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50",
+      "reason": "The frontage has some clear space but also features signage and displays close to the entrance."
+    },
+    {
+      "venue": "Common Breads",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50 (already planted)",
+      "reason": "There is some space, but it is cluttered with bicycles and existing greenery."
+    },
+    {
+      "venue": "The Jones Family Kitchen",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.50",
+      "reason": "The frontage has clear space but also displays and signage that limit planter placement."
+    },
+    {
+      "venue": "Sicily Restaurant",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.30 (already planted)",
+      "reason": "The frontage already has significant greenery, limiting space for additional planters."
+    },
+    {
+      "venue": "The Buttery",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.20 (already planted)",
+      "reason": "The entrance is already densely decorated with plants and greenery."
+    },
+    {
+      "venue": "The Orange Pub & Boutique Hotel Belgravia",
+      "verdict": "keep",
+      "stage": "ranked in \u2014 fit 0.20 (already planted)",
+      "reason": "Existing planters are already present on either side of the doorway."
+    },
+    {
+      "venue": "La Poule Au Pot",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.20",
+      "reason": "The frontage and exterior are already occupied with planters and seating, leaving little space for more."
+    },
+    {
+      "venue": "The Clermont London, Victoria",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.00",
+      "reason": "Planters are already in place beside the doorways."
+    },
+    {
+      "venue": "Peggy Porschen Belgravia",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.00",
+      "reason": "The frontage is densely planted with existing planters and decorations, leaving no room for new planters."
+    },
+    {
+      "venue": "Koub Cafe",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.00",
+      "reason": "The frontage is not clearly visible, appears to lack open space, and already has signage."
+    },
+    {
+      "venue": "KFC Victoria Station - Buckingham Road",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.00",
+      "reason": "This is a station interior, not a shopfront with exterior pavement space."
+    },
+    {
+      "venue": "Cleo",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.00",
+      "reason": "Space is already occupied by existing plants and planters."
+    },
+    {
+      "venue": "Boisdale of Belgravia",
+      "verdict": "reject",
+      "stage": "ranked out \u2014 fit 0.00",
+      "reason": "The frontage is densely planted with existing greenery and planters."
+    },
+    {
+      "venue": "Tomtom Coffee House",
+      "verdict": "keep",
+      "stage": "street view @ 286.72\u00b0",
+      "reason": "The shop entrance is the main subject, clearly visible, and unobstructed."
+    },
+    {
+      "venue": "Tomtom Coffee House",
+      "verdict": "keep",
+      "stage": "sendable",
+      "reason": "The planter matches the original product, the scene is unchanged, and the placement is plausible without blocking the entrance."
+    },
+    {
+      "venue": "Eccleston Yards",
+      "verdict": "reject",
+      "stage": "street view framing",
+      "reason": "Focus is on the street and not on a specific entrance."
+    },
+    {
+      "venue": "Eccleston Yards",
+      "verdict": "reject",
+      "stage": "places photo framing",
+      "reason": "The entrance is obscured by decorations and distant from view."
+    },
+    {
+      "venue": "Harry's Victoria",
+      "verdict": "reject",
+      "stage": "street view framing",
+      "reason": "The entrance is occluded by a van."
+    },
+    {
+      "venue": "Harry's Victoria",
+      "verdict": "reject",
+      "stage": "places photo framing",
+      "reason": "The image shows a dining room interior, not an entrance."
+    },
+    {
+      "venue": "Wild by Tart",
+      "verdict": "keep",
+      "stage": "street view @ 313.35\u00b0",
+      "reason": "The entrance of the shop is the main subject and is clearly visible."
+    },
+    {
+      "venue": "Wild by Tart",
+      "verdict": "keep",
+      "stage": "sendable",
+      "reason": "The planter matches the original product, the scene remains unchanged apart from the planter, and its placement is plausible and appropriately scaled against the door."
+    },
+    {
+      "venue": "The Thomas Cubitt Pub Belgravia",
+      "verdict": "keep",
+      "stage": "street view @ 57.51\u00b0",
+      "reason": "The entrance is the main subject with a clear view of the doorway and pavement."
+    },
+    {
+      "venue": "The Thomas Cubitt Pub Belgravia",
+      "verdict": "keep",
+      "stage": "sendable",
+      "reason": "The mockup accurately depicts the client's planter without altering the scene, and the placement is realistic and appropriate."
+    },
+    {
+      "venue": "Wetherspoons (Victoria Station)",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    },
+    {
+      "venue": "McDonald's",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    },
+    {
+      "venue": "Common Breads",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    },
+    {
+      "venue": "The Jones Family Kitchen",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    },
+    {
+      "venue": "Sicily Restaurant",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    },
+    {
+      "venue": "The Buttery",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    },
+    {
+      "venue": "The Orange Pub & Boutique Hotel Belgravia",
+      "verdict": "reject",
+      "stage": "not attempted",
+      "reason": "already committed 3 venues"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Wild by Tart",
+  "address": "3-4 Eccleston Yards, London SW1W 9AZ, UK",
+  "postcode": "SW1W 9AZ",
+  "place_id": "ChIJ73kqpe0FdkgRyqPmj79y7qQ",
+  "location": {
+    "lat": 51.4933828,
+    "lng": -0.1482541
+  },
+  "discovery": {
+    "fit": 0.5,
+    "reason": "There is some space beside the door but it appears cluttered."
+  },
+  "capture": {
+    "source": "street_view",
+    "heading": 313.35,
+    "pano_id": "Rm8stpZKcG4UU0EaZbeJzA",
+    "pano_distance_m": 11.7,
+    "reason": "The entrance of the shop is the main subject and is clearly visible."
+  },
+  "mockup": {
+    "product": {
+      "key": "corten-steps",
+      "name": "Corten steel steps",
+      "height_m": 2.3
+    },
+    "method": "reference-conditioned generative composite",
+    "model": "gpt-image-1",
+    "gate": {
+      "product_faithful": true,
+      "scene_unchanged": true,
+      "placement_plausible": true,
+      "issues": [],
+      "reason": "The planter matches the original product, the scene remains unchanged apart from the planter, and its placement is plausible and appropriately scaled against the door."
+    }
+  },
+  "slug": "wild-by-tart"
+}

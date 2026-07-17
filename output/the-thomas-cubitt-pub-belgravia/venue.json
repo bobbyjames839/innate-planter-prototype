@@ -1,0 +1,38 @@
+{
+  "name": "The Thomas Cubitt Pub Belgravia",
+  "address": "44 Elizabeth St, London SW1W 9PA, UK",
+  "postcode": "SW1W 9PA",
+  "place_id": "ChIJJwfRdRgFdkgR9rDF_oW81DU",
+  "location": {
+    "lat": 51.4937659,
+    "lng": -0.1507481
+  },
+  "discovery": {
+    "fit": 0.5,
+    "reason": "The frontage has existing seating and a narrow pavement, limiting space for planters."
+  },
+  "capture": {
+    "source": "street_view",
+    "heading": 57.51,
+    "pano_id": "C-AjVgT5t83tCuOJnhqT4w",
+    "pano_distance_m": 14.1,
+    "reason": "The entrance is the main subject with a clear view of the doorway and pavement."
+  },
+  "mockup": {
+    "product": {
+      "key": "corten-steps",
+      "name": "Corten steel steps",
+      "height_m": 2.3
+    },
+    "method": "reference-conditioned generative composite",
+    "model": "gpt-image-1",
+    "gate": {
+      "product_faithful": true,
+      "scene_unchanged": true,
+      "placement_plausible": true,
+      "issues": [],
+      "reason": "The mockup accurately depicts the client's planter without altering the scene, and the placement is realistic and appropriate."
+    }
+  },
+  "slug": "the-thomas-cubitt-pub-belgravia"
+}
