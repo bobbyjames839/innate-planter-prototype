@@ -1,10 +1,10 @@
-"""The client's product asset.
+"""The planter product asset.
 
-Of the brief's three reference photos, only the Corten steps shot is a clean,
+Of the three reference photos, only the Corten steps shot is a clean,
 front-on, unoccluded source for a cutout (the trough photo has a person in
 front of it; the cylinder is cropped at its base). So there's one prepped
 asset, not three, reused across all venues — product PLACEMENT is what's
-being tested, not product SELECTION. See design.md §3.
+being tested, not product SELECTION.
 
 The cutout must show the COMPLETE product, base included — it's handed to the
 compositor as "reproduce this", so whatever it doesn't show, the model invents.
@@ -35,7 +35,7 @@ class Product:
 # chain, so the error is guidance, not a multiplier. wall_length_m (runs along
 # the wall) vs depth_m (projects into the walkway) are kept separate because
 # conflating them into one footprint figure caused false "doesn't fit"
-# rejections. One spec sheet from the client replaces both with facts.
+# rejections. One spec sheet from the manufacturer replaces both with facts.
 THE_PRODUCT = Product(
     key="corten-steps",
     name="Corten steel steps",

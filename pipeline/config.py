@@ -6,13 +6,13 @@ import os
 # Bounded to one small area for cost control. Moved twice: Shoreditch ->
 # Primrose Hill -> Marylebone -> Belgravia (Elizabeth Street), each time to
 # get away from frontage clutter (outdoor seating, A-boards, existing
-# planters) rather than a code fix. See design.md §1.
+# planters) rather than a code fix.
 AREA_NAME = "Belgravia (Elizabeth Street), London"
 AREA_CENTER = (51.4934, -0.1494)
 AREA_RADIUS_M = 400
 
 # Independence test is a hardcoded blocklist. Crude on purpose — a prototype
-# on 3 venues doesn't need a franchise-registry lookup. See design.md §1.
+# on 3 venues doesn't need a franchise-registry lookup.
 CHAIN_BLOCKLIST = {
     "pret", "pret a manger", "costa", "costa coffee", "caffe nero", "cafe nero",
     "starbucks", "gail's", "gails", "greggs", "leon", "itsu", "wasabi",
@@ -39,23 +39,22 @@ MODEL = "gpt-4o"
 
 # Compositing model. Same OpenAI key as vision — one vendor, one key. A
 # cheaper alternative (Gemini 2.5 Flash Image) was tried and dropped on output
-# quality; see design.md §4.
+# quality.
 IMAGE_MODEL = "gpt-image-1"
 
 # Discovery RANKS, it does not threshold — no MIN_FIT_SCORE. "Bare frontage"
 # is a subjective bar; an absolute pass/fail against it rejects whole real
-# high streets. The score decides order, not survival. See design.md §1.
+# high streets. The score decides order, not survival.
 MAX_CANDIDATES_SCORED = 20   # how many we score; caps the vision spend
 
 # How many top-ranked candidates we actually attempt. Attrition between here
 # and a sendable image is real (Street View framing failures, gate rejects),
-# so this is higher than TARGET_VENUES. See design.md §1/§5.
+# so this is higher than TARGET_VENUES.
 ATTEMPT_TOP_N = 12
 TARGET_VENUES = 3   # what we're aiming to commit
 
 # Cap on gpt-image-1 calls per run — the expensive step. Buffer above
-# TARGET_VENUES because the reject gate genuinely rejects real venues; see
-# design.md §5.
+# TARGET_VENUES because the reject gate genuinely rejects real venues.
 MAX_GENERATION_ATTEMPTS = 10
 
 # --- Street View capture -----------------------------------------------------

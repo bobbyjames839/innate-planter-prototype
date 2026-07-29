@@ -4,7 +4,7 @@ Naive Street View (venue lat/lng, default heading) points the camera down the
 road — the venue's coordinates aren't the camera's. So: ask the metadata
 endpoint where the camera actually is, compute the bearing from camera ->
 venue, use that as the heading, then have a vision model confirm we landed on
-the storefront. See design.md §2.
+the storefront.
 """
 
 import dataclasses
@@ -86,7 +86,7 @@ def _places_photo(candidate: Candidate) -> bytes | None:
 
 def capture(candidate: Candidate, log) -> Capture | None:
     """Try Street View, then the Places photo, then give up. A website
-    og:image scrape would be the third rung — not built, see design.md."""
+    og:image scrape would be the third rung — not built."""
     result = _street_view(candidate)
     if result is not None:
         image, meta = result

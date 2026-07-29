@@ -1,17 +1,14 @@
 # Planter mockup prototype
 
-Turns a London venue into "your doorway, but with our client's planters". Runs on
+Turns a London venue into "your doorway, but with these planters". Runs on
 a handful of venues in one bounded area, offline, and commits the results.
 
 **Live viewer:** https://innate-planter-prototype.netlify.app
-
-**The reasoning is in [`design.md`](design.md).** This file is just setup.
 
 ```
 pipeline/   discovery(rank) → capture → generative composite → reject gate
 web/        static before/after viewer
 output/     committed results (venue.json, before.jpg, after.jpg per venue)
-design.md   the thinking
 ```
 
 ```
@@ -55,8 +52,9 @@ Both go in `.env`, which is gitignored. Never commit keys.
 
 The pipeline needs one PNG: `assets/corten-steps.png` — RGBA, clean alpha, showing
 the complete product including its base. `python -m pipeline.run` refuses to start
-if it's missing. Prepared by hand, once; see design.md §3 for why there's one
-product rather than three. The brief's original reference photos are kept under
+if it's missing. Prepared by hand, once: of the three reference photos only
+the Corten steps shot is clean enough to condition on, so one product is reused
+across all venues. The original product reference photos are kept under
 `assets/reference/`.
 
 ## Run it
@@ -69,7 +67,7 @@ set -a && source .env && set +a
 Writes per venue to `output/<slug>/`: `before.jpg`, `after.jpg`, `venue.json`
 (location, fit score, camera heading, compositing method, reject gate verdict).
 Plus `output/index.json` (the full decision log) and `output/venues.md` (the
-venue table `design.md` needs, generated rather than hand-transcribed).
+venue table, generated rather than hand-transcribed).
 
 Expect it to reject some venues — that's the system working, not failing; the
 log says why for each one.

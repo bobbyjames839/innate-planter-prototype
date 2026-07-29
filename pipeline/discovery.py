@@ -19,7 +19,7 @@ FIELD_MASK = ",".join([
     "places.displayName",
     "places.location",
     "places.formattedAddress",
-    "places.addressComponents",  # the brief wants postcodes listed per venue
+    "places.addressComponents",  # postcodes are listed per venue in the write-up
     "places.photos",
 ])
 
@@ -132,8 +132,8 @@ def thumbnail(candidate: Candidate) -> bytes | None:
 
 
 def shortlist(log) -> list[Candidate]:
-    """Score every candidate, then RANK — no absolute threshold (see config,
-    design.md §1). Only structural hard-rejects here: chain name, or no Street
+    """Score every candidate, then RANK — no absolute threshold (see config).
+    Only structural hard-rejects here: chain name, or no Street
     View pano to score at all. Everything else is scored and ranked, top N
     attempted."""
     scored: list[Candidate] = []

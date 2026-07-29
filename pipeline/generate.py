@@ -1,12 +1,12 @@
-"""Stage 3: composite the client's product into the frontage. One generative call.
+"""Stage 3: composite the planter product into the frontage. One generative call.
 
 Reference-conditioned on the real product cutout, not a text description — the
 model is handed the actual product photo and told to place THAT, so fidelity
 comes from the reference image, not the prompt. `input_fidelity="high"` keeps
 gpt-image-1 from re-imagining the frontage. The reject gate (vision.py) is what
-catches it if generation drifts anyway. See design.md §4 for the full argument,
-including why a flat Pillow paste was tried first and dropped, and why Gemini
-2.5 Flash Image was tried as a cheaper alternative and dropped on quality.
+catches it if generation drifts anyway. A flat Pillow paste was tried first and
+dropped, and Gemini 2.5 Flash Image was tried as a cheaper alternative and
+dropped on quality.
 """
 
 import base64
@@ -23,7 +23,7 @@ _client = OpenAI()
 def _instruction(product: catalogue.Product) -> str:
     """The edit instruction. Placement is asked for, not computed — the model
     can see the doorway, so it judges scale/position itself rather than a
-    hand-built pixel-scale chain. See design.md §4."""
+    hand-built pixel-scale chain."""
     return f"""The first image is the street frontage of a small independent business in London.
 The second image is a product photograph, cut out on a transparent background.
 
@@ -73,7 +73,7 @@ def _canvas_size(width: int, height: int) -> str:
 def build(background: bytes, venue_name: str, log) -> tuple[bytes, dict] | None:
     """Generate the mockup, then run it past the reject gate. [3] + [4].
 
-    One generation, one gate check, no retry loop — see design.md §5 for why.
+    One generation, one gate check, no retry loop.
 
     Returns (jpeg, metadata) or None.
     """
